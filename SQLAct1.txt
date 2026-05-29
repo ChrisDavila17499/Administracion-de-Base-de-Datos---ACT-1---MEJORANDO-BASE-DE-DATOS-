@@ -1,0 +1,172 @@
+USE AkirasBoutiques;
+GO
+
+-- =============================================
+-- TABLA: Sucursal
+-- =============================================
+CREATE TABLE Sucursal (
+    Num_Sucursal    INT           PRIMARY KEY,
+    Nombre          NVARCHAR(100) NOT NULL,
+    Encargado       NVARCHAR(100) NOT NULL,
+    Direccion       NVARCHAR(200) NOT NULL,
+    Telefono        NVARCHAR(20)  NOT NULL,
+    Ciudad          NVARCHAR(100) NOT NULL,
+    Estado          NVARCHAR(100) NOT NULL,
+    Id_Encargado    INT           NULL
+);
+GO
+
+-- =============================================
+-- TABLA: Empleado
+-- =============================================
+CREATE TABLE Empleado (
+    Id_Empleado     INT           PRIMARY KEY IDENTITY(1,1),
+    Nombre          NVARCHAR(100) NOT NULL,
+    Direccion       NVARCHAR(200) NOT NULL,
+    Telefono        NVARCHAR(20)  NOT NULL,
+    Edad            INT           NOT NULL,
+    Num_Sucursal    INT           NOT NULL REFERENCES Sucursal(Num_Sucursal),
+    Email           NVARCHAR(150) NOT NULL,
+    Contrasena      NVARCHAR(255) NOT NULL
+);
+GO
+
+-- =============================================
+-- INSERT: Sucursales
+-- =============================================
+INSERT INTO Sucursal (Num_Sucursal, Nombre, Encargado, Direccion, Telefono, Ciudad, Estado) VALUES
+(1, 'Akira''s Boutique: Las Mercedes',      'Sonia Alejandra Fernández Moreno',  'Calle Roble #507 Fracc. Las Mercedes',          '4447831225', 'San Luis Potosí', 'San Luis Potosí'),
+(2, 'Akira''s Boutique: Obraje',            'Fernando Calderón Ayala',           'Calle Dr. Jesús Díaz de León #438 col. Obraje', '4493780921', 'Aguascalientes',  'Aguascalientes'),
+(3, 'Akira''s Boutique: Galerías Mazatlán', 'Daniela Fernanda Díaz Ordaz',       'Av. de la Marina #6204, Marina, local 35',      '6692932059', 'Mazatlán',        'Sinaloa'),
+(4, 'Akira''s Boutique: Zapopan',           'Mario Alberto Jiménez Salcido',     'Av. Manuel J. Clouthier 525 col. Benito Juárez','3337841230', 'Zapopan',         'Jalisco'),
+(5, 'Akira''s Boutique: Melchor',           'Yesenia Guadalupe Campos Rojo',     'Av. Melchor Ocampo #2528 Zona Centro',          '6143906721', 'Chihuahua',       'Chihuahua'),
+(6, 'Akira''s Boutique: Constitución',      'Tamara Alejandra Bernal Ramos',     'Calle Constitución #106 Zona Centro',           '6181962954', 'Durango',         'Durango'),
+(7, 'Akira''s Boutique: Centro',            'Samuel Enrique Barrios Enciso',     'Av. Hidalgo #338 Zacatecas Centro',             '4929301250', 'Zacatecas',       'Zacatecas');
+GO
+
+-- =============================================
+-- INSERT: Empleados
+-- =============================================
+
+-- Sucursal 1 - San Luis Potosí
+INSERT INTO Empleado (Nombre, Direccion, Telefono, Edad, Num_Sucursal, Email, Contrasena) VALUES
+('Sonia Alejandra Fernández Moreno', 'Calle Roble #507, San Luis Potosí',          '4447831225', 35, 1, 'sonia.fernandez@akiras.com',  'Pass@Sonia1'),
+('Carlos Eduardo Reyes Martínez',    'Calle Pino #23, San Luis Potosí',             '4441234567', 28, 1, 'carlos.reyes@akiras.com',     'Pass@Carlos1'),
+('Laura Patricia Gómez Ávila',       'Av. Juárez #150, San Luis Potosí',            '4449876543', 24, 1, 'laura.gomez@akiras.com',      'Pass@Laura1'),
+('Diego Arturo Peña Salinas',        'Blvd. Salvador Nava #88, San Luis Potosí',    '4443219876', 31, 1, 'diego.pena@akiras.com',       'Pass@Diego1'),
+('Mariana Isabel Castro Robledo',    'Calle Álamo #12, San Luis Potosí',            '4448765432', 26, 1, 'mariana.castro@akiras.com',   'Pass@Mariana1');
+
+-- Sucursal 2 - Aguascalientes
+INSERT INTO Empleado (Nombre, Direccion, Telefono, Edad, Num_Sucursal, Email, Contrasena) VALUES
+('Fernando Calderón Ayala',          'Calle Dr. Díaz de León #438, Aguascalientes', '4493780921', 40, 2, 'fernando.calderon@akiras.com','Pass@Fernando2'),
+('Rosa Elena Vázquez Torres',        'Av. López Mateos #55, Aguascalientes',        '4491112233', 29, 2, 'rosa.vazquez@akiras.com',     'Pass@Rosa2'),
+('Jorge Iván Ruiz Herrera',          'Calle Morelos #77, Aguascalientes',            '4492223344', 33, 2, 'jorge.ruiz@akiras.com',       'Pass@Jorge2'),
+('Paola Edith Flores Macías',        'Calle Allende #200, Aguascalientes',           '4493334455', 27, 2, 'paola.flores@akiras.com',     'Pass@Paola2'),
+('Andrés Gerardo Luna Villalpando',  'Blvd. Convención #310, Aguascalientes',       '4494445566', 22, 2, 'andres.luna@akiras.com',      'Pass@Andres2');
+
+-- Sucursal 3 - Mazatlán
+INSERT INTO Empleado (Nombre, Direccion, Telefono, Edad, Num_Sucursal, Email, Contrasena) VALUES
+('Daniela Fernanda Díaz Ordaz',      'Av. de la Marina #6204, Mazatlán',            '6692932059', 37, 3, 'daniela.diaz@akiras.com',     'Pass@Daniela3'),
+('Héctor Manuel Ojeda Beltrán',      'Calle Ángel Flores #88, Mazatlán',            '6691122334', 30, 3, 'hector.ojeda@akiras.com',     'Pass@Hector3'),
+('Verónica Araceli Soto Inzunza',    'Av. Del Mar #45, Mazatlán',                   '6692233445', 25, 3, 'veronica.soto@akiras.com',    'Pass@Veronica3'),
+('Rodrigo Emilio Cázarez Leyva',     'Paseo Claussen #120, Mazatlán',               '6693344556', 28, 3, 'rodrigo.cazarez@akiras.com',  'Pass@Rodrigo3'),
+('Itzel Sofía Medina Páez',          'Calle Benito Juárez #33, Mazatlán',           '6694455667', 23, 3, 'itzel.medina@akiras.com',     'Pass@Itzel3');
+
+-- Sucursal 4 - Zapopan
+INSERT INTO Empleado (Nombre, Direccion, Telefono, Edad, Num_Sucursal, Email, Contrasena) VALUES
+('Mario Alberto Jiménez Salcido',    'Av. Manuel J. Clouthier 525, Zapopan',        '3337841230', 42, 4, 'mario.jimenez@akiras.com',    'Pass@Mario4'),
+('Alejandra Noemí Bravo Sandoval',   'Calle Tepeyac #77, Zapopan',                  '3331234567', 27, 4, 'alejandra.bravo@akiras.com',  'Pass@Alejandra4'),
+('Óscar Julián Torres Fonseca',      'Av. Patria #230, Zapopan',                    '3332345678', 34, 4, 'oscar.torres@akiras.com',     'Pass@Oscar4'),
+('Fernanda Lucía Aguirre Navarro',   'Calle Moctezuma #18, Zapopan',                '3333456789', 29, 4, 'fernanda.aguirre@akiras.com', 'Pass@Fernanda4'),
+('Gabriel Alexis Mora Ibarra',       'Blvd. Puerta de Hierro #500, Zapopan',        '3334567890', 24, 4, 'gabriel.mora@akiras.com',     'Pass@Gabriel4');
+
+-- Sucursal 5 - Chihuahua
+INSERT INTO Empleado (Nombre, Direccion, Telefono, Edad, Num_Sucursal, Email, Contrasena) VALUES
+('Yesenia Guadalupe Campos Rojo',    'Av. Melchor Ocampo #2528, Chihuahua',         '6143906721', 38, 5, 'yesenia.campos@akiras.com',   'Pass@Yesenia5'),
+('Ernesto Daniel Ríos Acosta',       'Calle Libertad #99, Chihuahua',               '6141234567', 31, 5, 'ernesto.rios@akiras.com',     'Pass@Ernesto5'),
+('Claudia Berenice Muñoz Gallegos',  'Av. División del Norte #143, Chihuahua',      '6142345678', 26, 5, 'claudia.munoz@akiras.com',    'Pass@Claudia5'),
+('Ramón Antonio Espinoza Luján',     'Calle Ocampo #67, Chihuahua',                 '6143456789', 29, 5, 'ramon.espinoza@akiras.com',   'Pass@Ramon5'),
+('Valeria Denisse Holguín Terrazas', 'Calle Aldama #201, Chihuahua',                '6144567890', 22, 5, 'valeria.holguin@akiras.com',  'Pass@Valeria5');
+
+-- Sucursal 6 - Durango
+INSERT INTO Empleado (Nombre, Direccion, Telefono, Edad, Num_Sucursal, Email, Contrasena) VALUES
+('Tamara Alejandra Bernal Ramos',    'Calle Constitución #106, Durango',            '6181962954', 36, 6, 'tamara.bernal@akiras.com',    'Pass@Tamara6'),
+('Luis Enrique Quiñones Meraz',      'Av. 20 de Noviembre #55, Durango',            '6181122334', 30, 6, 'luis.quinones@akiras.com',    'Pass@Luis6'),
+('Sofía Marisol Rentería Salas',     'Blvd. Durango #400, Durango',                 '6182233445', 25, 6, 'sofia.renteria@akiras.com',   'Pass@Sofia6'),
+('Eduardo Martín Chávez Olivas',     'Calle Zarco #88, Durango',                    '6183344556', 33, 6, 'eduardo.chavez@akiras.com',   'Pass@Eduardo6'),
+('Nadia Cristina Lozano Parra',      'Calle Negrete #77, Durango',                  '6184455667', 27, 6, 'nadia.lozano@akiras.com',     'Pass@Nadia6');
+
+-- Sucursal 7 - Zacatecas
+INSERT INTO Empleado (Nombre, Direccion, Telefono, Edad, Num_Sucursal, Email, Contrasena) VALUES
+('Samuel Enrique Barrios Enciso',    'Av. Hidalgo #338, Zacatecas',                 '4929301250', 39, 7, 'samuel.barrios@akiras.com',   'Pass@Samuel7'),
+('Brenda Lizbeth Ortega Moctezuma',  'Calle González Ortega #12, Zacatecas',        '4921122334', 28, 7, 'brenda.ortega@akiras.com',    'Pass@Brenda7'),
+('Iván Alejandro Delgado Frausto',   'Av. López Velarde #88, Zacatecas',            '4922233445', 32, 7, 'ivan.delgado@akiras.com',     'Pass@Ivan7'),
+('Miriam Guadalupe Ponce Arredondo', 'Calle Tacuba #55, Zacatecas',                 '4923344556', 26, 7, 'miriam.ponce@akiras.com',     'Pass@Miriam7'),
+('Roberto Carlos Núñez Castañeda',   'Blvd. López Mateos #300, Zacatecas',          '4924455667', 23, 7, 'roberto.nunez@akiras.com',    'Pass@Roberto7');
+GO
+
+-- =============================================
+-- FK: Encargado en Sucursal -> Empleado
+-- =============================================
+UPDATE Sucursal SET Id_Encargado = (SELECT Id_Empleado FROM Empleado WHERE Email = 'sonia.fernandez@akiras.com')   WHERE Num_Sucursal = 1;
+UPDATE Sucursal SET Id_Encargado = (SELECT Id_Empleado FROM Empleado WHERE Email = 'fernando.calderon@akiras.com') WHERE Num_Sucursal = 2;
+UPDATE Sucursal SET Id_Encargado = (SELECT Id_Empleado FROM Empleado WHERE Email = 'daniela.diaz@akiras.com')      WHERE Num_Sucursal = 3;
+UPDATE Sucursal SET Id_Encargado = (SELECT Id_Empleado FROM Empleado WHERE Email = 'mario.jimenez@akiras.com')     WHERE Num_Sucursal = 4;
+UPDATE Sucursal SET Id_Encargado = (SELECT Id_Empleado FROM Empleado WHERE Email = 'yesenia.campos@akiras.com')    WHERE Num_Sucursal = 5;
+UPDATE Sucursal SET Id_Encargado = (SELECT Id_Empleado FROM Empleado WHERE Email = 'tamara.bernal@akiras.com')     WHERE Num_Sucursal = 6;
+UPDATE Sucursal SET Id_Encargado = (SELECT Id_Empleado FROM Empleado WHERE Email = 'samuel.barrios@akiras.com')    WHERE Num_Sucursal = 7;
+GO
+
+ALTER TABLE Sucursal ADD CONSTRAINT FK_Sucursal_Encargado
+    FOREIGN KEY (Id_Encargado) REFERENCES Empleado(Id_Empleado);
+GO
+
+-- =============================================
+-- CONSULTAS SELECT
+-- =============================================
+
+-- 1. Todos los empleados con el nombre de su sucursal
+SELECT 
+    e.Id_Empleado,
+    e.Nombre    AS Empleado,
+    e.Edad,
+    e.Email,
+    s.Nombre    AS Sucursal,
+    s.Ciudad
+FROM Empleado e
+INNER JOIN Sucursal s ON e.Num_Sucursal = s.Num_Sucursal
+ORDER BY s.Num_Sucursal, e.Id_Empleado;
+
+-- 2. Total de empleados por sucursal
+SELECT 
+    s.Nombre    AS Sucursal,
+    s.Ciudad,
+    COUNT(e.Id_Empleado) AS Total_Empleados
+FROM Sucursal s
+INNER JOIN Empleado e ON s.Num_Sucursal = e.Num_Sucursal
+GROUP BY s.Num_Sucursal, s.Nombre, s.Ciudad
+ORDER BY s.Num_Sucursal;
+
+-- 3. Datos completos de cada sucursal con el nombre del encargado
+SELECT 
+    s.Num_Sucursal,
+    s.Nombre    AS Sucursal,
+    e.Nombre    AS Encargado,
+    e.Telefono  AS Tel_Encargado,
+    s.Direccion,
+    s.Ciudad,
+    s.Estado
+FROM Sucursal s
+INNER JOIN Empleado e ON s.Id_Encargado = e.Id_Empleado
+ORDER BY s.Num_Sucursal;
+
+-- 4. Empleados mayores de 30 años ordenados por edad descendente
+SELECT 
+    e.Nombre    AS Empleado,
+    e.Edad,
+    e.Email,
+    s.Nombre    AS Sucursal
+FROM Empleado e
+INNER JOIN Sucursal s ON e.Num_Sucursal = s.Num_Sucursal
+WHERE e.Edad > 30
+ORDER BY e.Edad DESC;
